@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased bg-gray-50 text-gray-900;
+  }
+
+  * {
+    @apply border-gray-200;
+  }
+
+  /* Scrollbar minimalista */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+@layer components {
+  /* Layout containers */
+  .container-app {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons - minimalista y profesional para modo oscuro */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-slate-100 bg-slate-700 border border-slate-600 rounded-lg hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-slate-200 bg-slate-800/60 border border-slate-700 rounded-lg hover:bg-slate-800 hover:border-slate-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-3 py-2 text-sm font-medium text-slate-400 bg-transparent hover:bg-slate-800/40 hover:text-slate-200 rounded-lg transition-all duration-200;
+  }
+
+  /* Cards - diseño limpio */
+  .card {
+    @apply bg-white rounded-lg border border-gray-200 shadow-sm;
+  }
+
+  .card-header {
+    @apply px-6 py-4 border-b border-gray-100;
+  }
+
+  .card-body {
+    @apply px-6 py-4;
+  }
+
+  .card-footer {
+    @apply px-6 py-4 bg-gray-50 border-t border-gray-100 rounded-b-lg;
+  }
+
+  /* Form elements */
+  .input {
+    @apply w-full px-3 py-2 text-sm border border-gray-300 rounded-md bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-colors duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-2;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-full;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .badge-info {
+    @apply bg-blue-100 text-blue-800;
+  }
+
+  /* Navigation */
+  .nav-item {
+    @apply flex items-center px-3 py-2 text-sm font-medium text-gray-600 rounded-md hover:text-gray-900 hover:bg-gray-100 transition-colors duration-200;
+  }
+
+  .nav-item-active {
+    @apply flex items-center px-3 py-2 text-sm font-medium text-gray-900 bg-gray-100 rounded-md;
+  }
+
+  /* Utilities */
+  .text-muted {
+    @apply text-gray-500;
+  }
+
+  .divider {
+    @apply border-t border-gray-200;
+  }
+
+  /* Loading states */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+
+  /* Toggle switches para configuraciones */
+  .toggle {
+    @apply relative inline-flex h-5 w-9 items-center rounded-full bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+
+  .toggle:checked {
+    @apply bg-blue-600;
+  }
+
+  .toggle::before {
+    content: "";
+    @apply absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white transition-transform;
+  }
+
+  .toggle:checked::before {
+    @apply translate-x-4;
+  }
+
+  /* Estilos específicos para formularios de configuración */
+  .settings-form {
+    @apply space-y-6;
+  }
+
+  .settings-group {
+    @apply space-y-4;
+  }
+
+  .settings-label {
+    @apply block text-sm font-medium text-slate-700 mb-2;
+  }
+
+  .settings-description {
+    @apply text-xs text-slate-500 mt-1;
+  }
+
+  /* Color picker personalizado */
+  .color-option {
+    @apply relative w-10 h-10 rounded-lg cursor-pointer transition-transform hover:scale-105;
+  }
+
+  .color-option.selected {
+    @apply ring-2 ring-offset-2 ring-slate-400 scale-110;
+  }
+
+  /* Secciones de configuración */
+  .settings-section-card {
+    @apply card hover:shadow-md hover:border-slate-300 transition-all cursor-pointer group;
+  }
+
+  .settings-section-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform;
+  }
+}
